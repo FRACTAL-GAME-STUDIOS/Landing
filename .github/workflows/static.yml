@@ -43,9 +43,11 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          # PUBLIC Tebex token (Settings > Secrets and variables > Actions > Variables).
-          TEBEX_PUBLIC_TOKEN: ${{ vars.TEBEX_PUBLIC_TOKEN }}
-          TEBEX_STORE_URL: ${{ vars.TEBEX_STORE_URL }}
+          # PUBLIC Tebex values (they end up in the browser bundle by design). They can be defined either as
+          # repository Secrets or as repository Variables; Secrets win if both exist.
+          # TEBEX_MOCK is deliberately not passed: production must never show demo products.
+          TEBEX_PUBLIC_TOKEN: ${{ secrets.TEBEX_PUBLIC_TOKEN || vars.TEBEX_PUBLIC_TOKEN }}
+          TEBEX_STORE_URL: ${{ secrets.TEBEX_STORE_URL || vars.TEBEX_STORE_URL }}
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact
