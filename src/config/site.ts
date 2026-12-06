@@ -9,7 +9,7 @@ export interface SocialLink {
 const PLACEHOLDER_HREF = '#'
 
 const ALL_LINKS: readonly SocialLink[] = [
-  { id: 'twitter', href: 'https://twitter.com/FractalGStudio', icon: 'fa-brands fa-x-twitter', label: 'X (Twitter)' },
+  { id: 'twitter', href: 'https://x.com/fractalgstudios', icon: 'fa-brands fa-x-twitter', label: 'X (Twitter)' },
   { id: 'github', href: 'https://github.com/FRACTAL-GAME-STUDIOS', icon: 'fa-brands fa-github', label: 'GitHub' },
   { id: 'discord', href: 'https://discord.gg/v7h3PnssaS', icon: 'fa-brands fa-discord', label: 'Discord' },
   { id: 'tiktok', href: PLACEHOLDER_HREF, icon: 'fa-brands fa-tiktok', label: 'TikTok' },
